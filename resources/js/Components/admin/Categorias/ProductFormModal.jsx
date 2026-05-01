@@ -1,6 +1,11 @@
 import { useState } from "react";
 
 export default function ProductFormModal({ categoryId, product, onClose, onSave }) {
+  const existingDocumento = product?.multimedia?.find(m => m.multimedia_type_id === 7) || null;
+  const [documentoFile, setDocumentoFile] = useState(null);
+  const [removeDocumento, setRemoveDocumento] = useState(false);
+  const [currentDocumento, setCurrentDocumento] = useState(existingDocumento);
+
   const [formData, setFormData] = useState({
     name: product?.name || "",
     description: product?.description || "",
@@ -20,6 +25,11 @@ export default function ProductFormModal({ categoryId, product, onClose, onSave 
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
+
+    if (name === "documento") {
+      setDocumentoFile(files[0] || null);
+      return;
+    }
 
     if (name === "files") {
       const newFiles = Array.from(files);
@@ -66,6 +76,9 @@ export default function ProductFormModal({ categoryId, product, onClose, onSave 
         }
       });
 
+      if (documentoFile) data.append("documento", documentoFile);
+      if (removeDocumento) data.append("remove_documento", "1");
+
       const removedIds = product?.multimedia
         ?.filter((m) => m.multimedia_type_id === 1 && !existingMedia.find((em) => em.id === m.id))
         .map((m) => m.id);
@@ -96,6 +109,7 @@ export default function ProductFormModal({ categoryId, product, onClose, onSave 
         const text = await res.text();
         try {
           const jsonErr = JSON.parse(text);
+          console.log('❌ Validation errors:', jsonErr);
           setErrors(jsonErr.errors || {});
         } catch {
           console.error("Error inesperado:", text);
@@ -282,6 +296,50 @@ export default function ProductFormModal({ categoryId, product, onClose, onSave 
                     />
                   </div>
                 </div>
+              </div>
+
+              {/* Documento adjunto */}
+              <div className="border-t pt-4">
+                <label className="block text-gray-700 font-semibold mb-1">
+                  Documento adjunto <span className="text-gray-400 font-normal text-sm">(PDF, Word, Excel)</span>
+                </label>
+
+                {/* Documento actual */}
+                {currentDocumento && !removeDocumento && !documentoFile && (
+                  <div className="flex items-center gap-3 mb-2 p-2 bg-gray-50 rounded-lg border">
+                    <span className="text-sm text-gray-700 flex-1 truncate">📄 {currentDocumento.title || "Documento actual"}</span>
+                    <a href={currentDocumento.url} target="_blank" className="text-blue-600 text-xs hover:underline">Ver</a>
+                    <button
+                      type="button"
+                      className="text-red-500 text-xs hover:text-red-700 font-semibold"
+                      onClick={() => { setRemoveDocumento(true); setCurrentDocumento(null); }}
+                    >
+                      Quitar
+                    </button>
+                  </div>
+                )}
+
+                {/* Nuevo documento seleccionado */}
+                {documentoFile && (
+                  <div className="flex items-center gap-3 mb-2 p-2 bg-blue-50 rounded-lg border border-blue-200">
+                    <span className="text-sm text-blue-700 flex-1 truncate">📄 {documentoFile.name}</span>
+                    <button
+                      type="button"
+                      className="text-red-500 text-xs hover:text-red-700 font-semibold"
+                      onClick={() => setDocumentoFile(null)}
+                    >
+                      Quitar
+                    </button>
+                  </div>
+                )}
+
+                <input
+                  type="file"
+                  name="documento"
+                  accept=".pdf,.doc,.docx,.xlsx"
+                  onChange={handleChange}
+                  className="w-full p-2 border rounded-lg file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                />
               </div>
 
               {/* Multimedia General */}

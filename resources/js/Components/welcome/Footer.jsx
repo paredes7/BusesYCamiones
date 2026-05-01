@@ -11,7 +11,7 @@ export default function Footer() {
     },
     {
       name: 'Facebook',
-      href: 'https://www.facebook.com/FabrosBolivia',
+      href: 'https://www.facebook.com/busesycamionesBolivia',
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -74,6 +74,26 @@ export default function Footer() {
                 Con más de 15 años de experiencia, nuestro equipo de asesores está listo para
                 acompañarte en la adquisición de tu vehículo ideal en todo Bolivia.
               </p>
+
+              {/* Sitio hermano */}
+              <div className="flex items-center gap-3 bg-white/10 border border-white/20 rounded-xl px-5 py-3 w-fit">
+                <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-xs text-white/50 font-medium uppercase tracking-wider">Visita también</p>
+                  <a
+                    href="https://www.busesycamiones.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white font-bold text-sm hover:text-brandLight transition-colors"
+                  >
+                    www.busesycamiones.com
+                  </a>
+                </div>
+              </div>
 
 
               <a

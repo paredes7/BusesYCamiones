@@ -3,6 +3,8 @@ import { useCart } from "@/Contexts/CartContext";
 import EnhancedGallery from "./EnhancedGallery";
 import FeatureHighlights from "./FeatureHighlights";
 import TechnicalSpecificationsTable from "./TechnicalSpecificationsTable";
+import ProductVariantsTable from "./ProductVariantsTable";
+import DownloadButton from "./DownloadButton";
 import { ShoppingCart } from 'lucide-react';
 import { usePage, router } from '@inertiajs/react';
 export default function VehicleShowcase({ product }) {
@@ -21,6 +23,8 @@ const [adding, setAdding] = useState(false);
 
   // Características adicionales de la tabla 'caracteristicas'
   const caracteristicas = product.caracteristicas || [];
+  const variants = product.variants || [];
+  const documento = product.documento || null;
 
   const handleAddToCart = async () => {
     if (!user) {
@@ -85,6 +89,8 @@ const [adding, setAdding] = useState(false);
 
               <TechnicalSpecificationsTable caracteristicas={caracteristicas} />
 
+              <ProductVariantsTable variants={variants} />
+
               <FeatureHighlights
                 precioAnterior={product.precio_anterior}
                 precioActual={product.precio_actual}
@@ -101,6 +107,8 @@ const [adding, setAdding] = useState(false);
               </button>
 
 
+
+              <DownloadButton product={product} documento={documento} />
 
               <a
                 href={`https://wa.me/59174161243?text=Hola!%20Estoy%20interesado%20en%20comprar:%0A${encodeURIComponent(

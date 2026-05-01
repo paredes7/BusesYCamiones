@@ -6,10 +6,11 @@ export default function GoogleLoginButton() {
     <a
       href={route("google.redirect")}
       className="w-full flex items-center justify-center gap-3 px-5 py-3 rounded-xl 
-                 border border-[#25D366] bg-white text-gray-800
-                 hover:bg-[#25D366] hover:text-white transition-all duration-300 
-                 shadow-[0_0_10px_rgba(37,211,102,0.4)] hover:shadow-[0_0_20px_rgba(37,211,102,0.7)]
-                 active:scale-95 focus:ring-2 focus:ring-[#25D366] focus:outline-none"
+                 border bg-white text-gray-800
+                 hover:bg-[#02478f] hover:text-white transition-all duration-300 
+                 shadow-[0_0_10px_rgba(2,71,143,0.2)] hover:shadow-[0_0_20px_rgba(2,71,143,0.4)]
+                 active:scale-95 focus:ring-2 focus:outline-none"
+      style={{ borderColor: '#9ab7ca' }}
     >
       <FcGoogle className="text-2xl bg-white rounded-full p-[2px]" />
       <span className="font-semibold text-sm sm:text-base tracking-wide">

@@ -83,6 +83,10 @@ export default function Header() {
   const user = auth?.user;
   const { cartCount } = useCart();
 
+  const half = Math.floor(navCategories.length / 2);
+  const leftCats = navCategories.slice(0, half);
+  const rightCats = navCategories.slice(half);
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isCartOpen, setCartOpen] = useState(false);
@@ -104,43 +108,53 @@ export default function Header() {
         className={`w-full animate-blurred-fade-in bg-brandBlue shadow-md transition-all duration-300 sticky top-0 z-50 ${isScrolled ? 'py-2' : 'py-4'
           }`}
       >
-        <div className="container mx-auto flex justify-between items-center px-6">
+        <div className="container mx-auto grid grid-cols-3 items-center px-6">
 
-          <Link href="/" className="flex items-center">
-            <img
-              src="https://res.cloudinary.com/dnbklbswg/image/upload/v1772254126/WhatsApp_Image_2026-02-26_at_16.11.57_futjnf_vukjzp.jpg"
-              alt="FABROS | Nibol Logo"
-              className={`transition-all duration-300 object-contain ${isScrolled ? 'h-12 w-32 md:h-14 md:w-40' : 'h-16 w-40 md:h-20 md:w-56'
-                }`}
-            />
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-8 font-semibold text-white">
-
-            {navCategories
-              .filter((cat) => cat.slug === "vehiculos")
-              .map((cat) => (
-                <NavLink key={cat.id} href={`/products/${cat.slug}`}>
-                  {cat.name}
-                </NavLink>
-              ))}
-
+          {/* Columna izquierda: Nosotros + primera mitad de categorías */}
+          <nav className="hidden lg:flex items-center gap-4 font-semibold text-white justify-end pr-0 mr-[-16px]">
+            <NavLink href="/nosotros">NOSOTROS</NavLink>
             <a
               href="https://www.busesycamiones.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-brandLight transition-colors duration-300"
+              className="hover:text-brandLight transition-colors duration-300 whitespace-nowrap"
             >
               BUSES Y CAMIONES
             </a>
+            {leftCats.map((cat) => (
+              <NavLink key={cat.id} href={`/products/${cat.slug}`}>
+                {cat.name}
+              </NavLink>
+            ))}
+          </nav>
 
-            {navCategories
-              .filter((cat) => cat.slug !== "vehiculos")
-              .map((cat) => (
-                <NavLink key={cat.id} href={`/products/${cat.slug}`}>
-                  {cat.name}
-                </NavLink>
-              ))} 
+          {/* Columna central: Logo */}
+          <div className="hidden lg:flex justify-center">
+            <Link href="/" className="flex items-center">
+              <img
+                src="https://res.cloudinary.com/dnbklbswg/image/upload/v1772254126/WhatsApp_Image_2026-02-26_at_16.11.57_futjnf_vukjzp.jpg"
+                alt="FABROS | Nibol Logo"
+                className={`transition-all duration-300 object-contain ${isScrolled ? 'h-12 w-32 md:h-14 md:w-40' : 'h-16 w-40 md:h-20 md:w-56'}`}
+              />
+            </Link>
+          </div>
+
+          {/* Logo móvil (visible solo en móvil) */}
+          <Link href="/" className="lg:hidden flex items-center col-span-2">
+            <img
+              src="https://res.cloudinary.com/dnbklbswg/image/upload/v1772254126/WhatsApp_Image_2026-02-26_at_16.11.57_futjnf_vukjzp.jpg"
+              alt="FABROS | Nibol Logo"
+              className="h-12 w-32 object-contain"
+            />
+          </Link>
+
+          {/* Columna derecha: segunda mitad de categorías + usuario + carrito */}
+          <nav className="hidden lg:flex items-center gap-4 font-semibold text-white justify-start pl-0 ml-[-16px]">
+            {rightCats.map((cat) => (
+              <NavLink key={cat.id} href={`/products/${cat.slug}`}>
+                {cat.name}
+              </NavLink>
+            ))}
 
             {user ? (
               <UserDropdown user={user} />
@@ -153,7 +167,7 @@ export default function Header() {
               </Link>
             )}
 
-              <button
+            <button
               onClick={() => setCartOpen(true)}
               className="relative text-white hover:text-brandLight transition-colors duration-300"
               aria-label="Carrito"
@@ -167,7 +181,7 @@ export default function Header() {
             </button>
           </nav>
 
-          <div className="lg:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-3 justify-end">
             
             <button
               className="text-white hover:text-brandLight transition-colors"
@@ -207,6 +221,24 @@ export default function Header() {
         >
           <nav className="container mx-auto px-6 py-4 flex flex-col gap-3">
 
+            <Link
+              href="/nosotros"
+              className="text-white hover:text-brandLight font-semibold transition-colors py-2"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              NOSOTROS
+            </Link>
+
+            <a
+              href="https://www.busesycamiones.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-brandLight font-semibold transition-colors py-2"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              BUSES Y CAMIONES
+            </a>
+
             {navCategories
               .filter((cat) => cat.slug === "vehiculos")
               .map((cat) => (
@@ -219,16 +251,6 @@ export default function Header() {
                   {cat.name}
                 </Link>
               ))}
-
-            <a
-              href="https://www.busesycamiones.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white hover:text-brandLight font-semibold transition-colors py-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              BUSES Y CAMIONES
-            </a>
 
             {navCategories
               .filter((cat) => cat.slug !== "vehiculos")

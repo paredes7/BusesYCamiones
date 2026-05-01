@@ -95,7 +95,16 @@ class ProductController extends Controller
                 'caracteristicas' => $product->caracteristicas->map(fn($c) => [
                     'nombre' => $c->nombre,
                     'valor' => $c->valor
-                ])
+                ]),
+
+                // Documento adjunto (PDF u otro archivo)
+                'documento' => $product->multimedia
+                    ->firstWhere('multimedia_type_id', 7)
+                    ? [
+                        'url'   => $product->multimedia->firstWhere('multimedia_type_id', 7)->url,
+                        'title' => $product->multimedia->firstWhere('multimedia_type_id', 7)->title,
+                    ]
+                    : null
             ]
         ]);
     }

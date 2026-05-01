@@ -40,6 +40,7 @@ class AdminCategoryProductsController extends Controller
             'precio_actual' => 'nullable|numeric|min:0',
             'files' => 'nullable|array|max:10',
             'files.*' => 'file|max:51200|mimes:jpeg,jpg,png,gif,webp,mp4,mov,avi',
+            'documento' => 'nullable|file|max:20480|mimes:pdf,doc,docx,xlsx',
         ]);
 
         $product = Product::create([
@@ -53,6 +54,7 @@ class AdminCategoryProductsController extends Controller
         ]);
 
         $this->handleMultimediaUpload($request, $product);
+        $this->handleDocumentoUpload($request, $product);
 
         return response()->json([
             'status' => 'success',
@@ -71,6 +73,8 @@ class AdminCategoryProductsController extends Controller
             'precio_actual' => 'nullable|numeric|min:0',
             'files' => 'nullable|array|max:10',
             'files.*' => 'file|max:51200|mimes:jpeg,jpg,png,gif,webp,mp4,mov,avi',
+            'documento' => 'nullable|file|max:20480|mimes:pdf,doc,docx,xlsx',
+            'remove_documento' => 'nullable|boolean',
             'removed_media_ids' => 'nullable|array',
             'removed_media_ids.*' => 'exists:product_multimedia,id',
         ]);
@@ -91,6 +95,13 @@ class AdminCategoryProductsController extends Controller
 
         // Subir archivos nuevos
         $this->handleMultimediaUpload($request, $product);
+
+        // Eliminar documento si se pidió
+        if ($request->boolean('remove_documento')) {
+            $product->multimedia()->where('multimedia_type_id', 7)->delete();
+        }
+
+        $this->handleDocumentoUpload($request, $product);
 
         return response()->json([
             'status' => 'success',
@@ -120,6 +131,33 @@ class AdminCategoryProductsController extends Controller
         $media->delete();
 
         return response()->json(['status' => 'success']);
+    }
+
+    private function handleDocumentoUpload(Request $request, Product $product)
+    {
+        if (!$request->hasFile('documento')) return;
+
+        $uploadApi = new UploadApi();
+        $file = $request->file('documento');
+
+        $upload = $uploadApi->upload($file->getRealPath(), [
+            'folder' => "products/{$product->id}",
+            'resource_type' => 'raw',
+            'use_filename' => true,
+            'unique_filename' => false,
+        ]);
+
+        // Reemplazar documento anterior si existe
+        $product->multimedia()->where('multimedia_type_id', 7)->delete();
+
+        ProductMultimedia::create([
+            'product_id' => $product->id,
+            'url' => $upload['secure_url'],
+            'type' => 'document',
+            'multimedia_type_id' => 7,
+            'sort_order' => 0,
+            'title' => $file->getClientOriginalName(),
+        ]);
     }
 
     private function handleMultimediaUpload(Request $request, Product $product)

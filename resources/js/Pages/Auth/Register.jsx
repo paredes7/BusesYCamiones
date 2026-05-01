@@ -22,7 +22,7 @@ export default function Register() {
         const left = Math.floor(Math.random() * 100);
         const delay = Math.random() * 5;
         const duration = Math.random() * 5 + 5;
-        const bgColors = ['#25D366', '#128C7E', '#34B7F1', '#075E54'];
+        const bgColors = ['#02478f', '#9ab7ca', '#f0f6ff', '#1a6bbf'];
         const bg = bgColors[Math.floor(Math.random() * bgColors.length)];
         return { size, left, delay, duration, bg };
     });
@@ -45,30 +45,30 @@ export default function Register() {
                     }}
                 ></div>
             ))}
-            <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#25D366]/20 rounded-full blur-3xl"></div>
-            <div className="absolute top-1/2 right-0 w-96 h-96 bg-[#128C7E]/20 rounded-full blur-3xl"></div>
+            <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#02478f]/10 rounded-full blur-3xl"></div>
+            <div className="absolute top-1/2 right-0 w-96 h-96 bg-[#9ab7ca]/20 rounded-full blur-3xl"></div>
 
             <form
                 onSubmit={submit}
                 className="w-full max-w-md p-8 bg-white/80 backdrop-blur-xl
-                           rounded-3xl border border-[#25D366]/30 shadow-2xl hover:shadow-[#25D366]/40
+                           rounded-3xl border border-[#9ab7ca] shadow-2xl hover:shadow-[#9ab7ca]/40
                            transition-shadow duration-300 z-10"
             >
                 <h2 className="text-2xl text-center mb-6 bg-clip-text text-transparent 
-                               bg-gradient-to-r from-[#25D366] to-[#34B7F1] font-extrabold tracking-wide">
+                               bg-gradient-to-r from-[#02478f] to-[#9ab7ca] font-extrabold tracking-wide">
                     Crear Cuenta
                 </h2>
 
 
                 <div className="mb-4">
-                    <label htmlFor="name" className="block text-[#25D366] font-medium mb-1">Nombre</label>
+                    <label htmlFor="name" className="block font-medium mb-1" style={{color:'#02478f'}}>Nombre</label>
                     <input
                         id="name"
                         name="name"
                         value={data.name}
                         onChange={(e) => setData('name', e.target.value)}
-                        className="w-full px-4 py-2 rounded-lg border border-[#25D366] bg-white text-gray-800
-                                   focus:outline-none focus:ring-2 focus:ring-[#25D366]"
+                        className="w-full px-4 py-2 rounded-lg border bg-white text-gray-800 focus:outline-none focus:ring-2"
+                        style={{borderColor:'#9ab7ca'}}
                         required
                     />
                     {errors.name && <p className="text-red-500 mt-1 text-sm">{errors.name}</p>}
@@ -76,22 +76,22 @@ export default function Register() {
 
            
                 <div className="mb-4">
-                    <label htmlFor="email" className="block text-[#25D366] font-medium mb-1">Email</label>
+                    <label htmlFor="email" className="block font-medium mb-1" style={{color:'#02478f'}}>Email</label>
                     <input
                         id="email"
                         type="email"
                         name="email"
                         value={data.email}
                         onChange={(e) => setData('email', e.target.value)}
-                        className="w-full px-4 py-2 rounded-lg border border-[#25D366] bg-white text-gray-800
-                                   focus:outline-none focus:ring-2 focus:ring-[#25D366]"
+                        className="w-full px-4 py-2 rounded-lg border bg-white text-gray-800 focus:outline-none focus:ring-2"
+                        style={{borderColor:'#9ab7ca'}}
                         required
                     />
                     {errors.email && <p className="text-red-500 mt-1 text-sm">{errors.email}</p>}
                 </div>
 
                 <div className="mb-4">
-                    <label htmlFor="phone" className="block text-[#25D366] font-medium mb-1">Número de Teléfono</label>
+                    <label htmlFor="phone" className="block font-medium mb-1" style={{color:'#02478f'}}>Número de Teléfono</label>
                     <input
                         id="phone"
                         type="tel"
@@ -99,23 +99,23 @@ export default function Register() {
                         value={data.phone}
                         onChange={(e) => setData('phone', e.target.value)}
                         placeholder="+54 9 11 1234-5678"
-                        className="w-full px-4 py-2 rounded-lg border border-[#25D366] bg-white text-gray-800
-                                   focus:outline-none focus:ring-2 focus:ring-[#25D366]"
+                        className="w-full px-4 py-2 rounded-lg border bg-white text-gray-800 focus:outline-none focus:ring-2"
+                        style={{borderColor:'#9ab7ca'}}
                         required
                     />
                     {errors.phone && <p className="text-red-500 mt-1 text-sm">{errors.phone}</p>}
                 </div>
 
                 <div className="mb-4">
-                    <label htmlFor="password" className="block text-[#25D366] font-medium mb-1">Contraseña</label>
+                    <label htmlFor="password" className="block font-medium mb-1" style={{color:'#02478f'}}>Contraseña</label>
                     <input
                         id="password"
                         type="password"
                         name="password"
                         value={data.password}
                         onChange={(e) => setData('password', e.target.value)}
-                        className="w-full px-4 py-2 rounded-lg border border-[#25D366] bg-white text-gray-800
-                                   focus:outline-none focus:ring-2 focus:ring-[#25D366]"
+                        className="w-full px-4 py-2 rounded-lg border bg-white text-gray-800 focus:outline-none focus:ring-2"
+                        style={{borderColor:'#9ab7ca'}}
                         required
                     />
                     {errors.password && <p className="text-red-500 mt-1 text-sm">{errors.password}</p>}
@@ -123,15 +123,15 @@ export default function Register() {
 
       
                 <div className="mb-6">
-                    <label htmlFor="password_confirmation" className="block text-[#25D366] font-medium mb-1">Confirmar Contraseña</label>
+                    <label htmlFor="password_confirmation" className="block font-medium mb-1" style={{color:'#02478f'}}>Confirmar Contraseña</label>
                     <input
                         id="password_confirmation"
                         type="password"
                         name="password_confirmation"
                         value={data.password_confirmation}
                         onChange={(e) => setData('password_confirmation', e.target.value)}
-                        className="w-full px-4 py-2 rounded-lg border border-[#25D366] bg-white text-gray-800
-                                   focus:outline-none focus:ring-2 focus:ring-[#25D366]"
+                        className="w-full px-4 py-2 rounded-lg border bg-white text-gray-800 focus:outline-none focus:ring-2"
+                        style={{borderColor:'#9ab7ca'}}
                         required
                     />
                     {errors.password_confirmation && <p className="text-red-500 mt-1 text-sm">{errors.password_confirmation}</p>}
@@ -141,7 +141,7 @@ export default function Register() {
                 <div className="flex items-center justify-between mb-4">
                     <Link
                         href={route('login')}
-                        className="text-[#25D366] text-sm underline hover:text-[#128C7E]"
+                        className="text-sm underline" style={{color:'#02478f'}}
                     >
                         ¿Ya tienes cuenta? Inicia sesión
                     </Link>
@@ -150,7 +150,8 @@ export default function Register() {
                         type="submit"
                         disabled={processing}
                         className={`px-4 py-2 rounded-lg font-medium text-white
-                                    ${processing ? 'bg-gray-400' : 'bg-[#25D366] hover:bg-[#128C7E]'} transition-colors duration-200`}
+                                    ${processing ? 'opacity-60' : ''} transition-colors duration-200`}
+                            style={{backgroundColor:'#02478f'}}
                     >
                         {processing ? 'Procesando...' : 'Registrarse'}
                     </button>
@@ -166,7 +167,7 @@ export default function Register() {
                     ¿Ya tienes cuenta?{' '}
                     <Link
                         href={route('login')}
-                        className="text-[#25D366] font-semibold hover:text-[#128C7E] transition-colors"
+                        className="font-semibold transition-colors" style={{color:'#02478f'}}
                     >
                         Inicia sesión
                     </Link>

@@ -21,6 +21,7 @@ use Inertia\Inertia;
 
 
 Route::get('/', [ProductController::class, 'index'])->name('welcome');
+Route::get('/nosotros', fn() => Inertia::render('Nosotros'))->name('nosotros');
 
 Route::get('/Contacto', function () {
         return Inertia::render('Contacto');

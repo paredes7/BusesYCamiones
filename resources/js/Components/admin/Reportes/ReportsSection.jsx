@@ -9,24 +9,23 @@ export default function ReportsSection() {
       alert("Seleccione un rango de fechas antes de exportar.");
       return;
     }
-
     const url = `/admin/reportes/${type === "excel" ? "excel" : type === "csv" ? "csv" : "pdf"}?desde=${desde}&hasta=${hasta}`;
-
-    if (type === "pdf") {
-      window.open(url, "_blank");
-    } else {
-      window.location.href = url;
-    }
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   };
 
   const exportFileprod = (type) => {
     const url = `/admin/${type === "excel" ? "productos/excel" : type === "csv" ? "productos/csv" : "productos/pdf"}`;
-
-    if (type === "pdf") {
-      window.open(url, "_blank");
-    } else {
-      window.location.href = url;
-    }
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }; 
 
   return (
