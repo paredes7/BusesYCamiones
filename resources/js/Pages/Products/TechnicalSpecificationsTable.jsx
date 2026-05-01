@@ -19,14 +19,14 @@ export default function TechnicalSpecificationsTable({ caracteristicas }) {
         {caracteristicas.map((item, idx) => (
           <div
             key={idx}
-            className={`grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 px-8 transition-all duration-300 hover:bg-[#f0f6ff] group ${
+            className={`grid grid-cols-2 gap-4 py-5 px-8 transition-all duration-300 hover:bg-[#f0f6ff] group ${
               idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'
             }`}
           >
             <div className="font-bold text-gray-900 text-sm sm:text-base uppercase tracking-wide group-hover:text-[#02478f] transition-colors duration-300">
               {item.nombre}
             </div>
-            <div className="text-gray-700 text-sm sm:text-base sm:text-right font-medium">
+            <div className="text-gray-700 text-sm text-right font-medium">
               {item.valor}
             </div>
           </div>

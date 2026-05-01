@@ -57,15 +57,15 @@ export default function Nosotros() {
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full opacity-10" style={{ backgroundColor: BRAND_LIGHT }} />
         <div className="absolute -bottom-16 -left-16 w-72 h-72 rounded-full opacity-10" style={{ backgroundColor: BRAND_LIGHT }} />
 
-        <div className="relative max-w-6xl mx-auto px-6 py-28 lg:py-36 text-center text-white">
-          <span className="inline-block px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-white/20" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-36 text-center text-white">
+          <span className="inline-block px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-5 border border-white/20" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
             Desde 1990 en Bolivia
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-tight mb-6">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-tight mb-5">
             Moviendo Bolivia<br />
             <span style={{ color: BRAND_LIGHT }}>con fuerza y confianza</span>
           </h1>
-          <p className="text-lg sm:text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">
             Somos la empresa líder en distribución de vehículos de transporte pesado,
             buses y repuestos en Bolivia, con más de 30 años de trayectoria respaldando
             al sector productivo del país.
@@ -80,15 +80,15 @@ export default function Nosotros() {
       </section>
 
       {/* STATS */}
-      <section className="bg-white py-14">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+      <section className="bg-white py-10 sm:py-14">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {STATS.map((s) => (
-              <div key={s.label} className="text-center p-7 rounded-2xl border-2 transition-all hover:-translate-y-1 hover:shadow-lg"
+              <div key={s.label} className="text-center p-4 sm:p-7 rounded-2xl border-2 transition-all hover:-translate-y-1 hover:shadow-lg"
                 style={{ borderColor: BRAND_PALE, backgroundColor: BRAND_PALE }}
               >
-                <p className="text-5xl font-black mb-2" style={{ color: BRAND_BLUE }}>{s.value}</p>
-                <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide">{s.label}</p>
+                <p className="text-3xl sm:text-5xl font-black mb-1 sm:mb-2" style={{ color: BRAND_BLUE }}>{s.value}</p>
+                <p className="text-xs sm:text-sm font-semibold text-gray-500 uppercase tracking-wide">{s.label}</p>
               </div>
             ))}
           </div>
@@ -96,8 +96,8 @@ export default function Nosotros() {
       </section>
 
       {/* QUIÉNES SOMOS */}
-      <section className="py-24" style={{ backgroundColor: '#f8fafc' }}>
-        <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+      <section className="py-14 sm:py-24" style={{ backgroundColor: '#f8fafc' }}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest mb-4 block" style={{ color: BRAND_BLUE }}>Quiénes somos</span>
             <h2 className="text-3xl sm:text-4xl font-black text-gray-900 leading-tight mb-6">
@@ -120,16 +120,16 @@ export default function Nosotros() {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative pb-8 sm:pb-10">
             <div className="rounded-2xl overflow-hidden shadow-2xl aspect-video flex items-center justify-center" style={{ backgroundColor: BRAND_BLUE }}>
               <img
                 src="https://res.cloudinary.com/dnbklbswg/image/upload/v1772254126/WhatsApp_Image_2026-02-26_at_16.11.57_futjnf_vukjzp.jpg"
                 alt="FABROS"
-                className="w-56 object-contain opacity-90"
+                className="w-40 sm:w-56 object-contain opacity-90"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl px-7 py-5 border border-gray-100">
-              <p className="text-4xl font-black" style={{ color: BRAND_BLUE }}>+30</p>
+            <div className="absolute bottom-0 left-4 sm:-bottom-6 sm:-left-6 bg-white rounded-2xl shadow-xl px-5 py-4 border border-gray-100">
+              <p className="text-3xl sm:text-4xl font-black" style={{ color: BRAND_BLUE }}>+30</p>
               <p className="text-xs text-gray-400 font-semibold uppercase tracking-wide mt-0.5">años en el mercado</p>
             </div>
           </div>
@@ -137,15 +137,15 @@ export default function Nosotros() {
       </section>
 
       {/* MISIÓN Y VISIÓN */}
-      <section className="bg-white py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-14">
+      <section className="bg-white py-14 sm:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 sm:mb-14">
             <span className="text-xs font-bold uppercase tracking-widest mb-3 block" style={{ color: BRAND_BLUE }}>Nuestra razón de ser</span>
             <h2 className="text-3xl sm:text-4xl font-black text-gray-900">Misión y Visión</h2>
           </div>
-          <div className="grid lg:grid-cols-2 gap-8">
-            <div className="rounded-2xl p-9 shadow-sm" style={{ backgroundColor: BRAND_PALE, border: `2px solid ${BRAND_BLUE}` }}>
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ backgroundColor: BRAND_BLUE }}>
+          <div className="grid lg:grid-cols-2 gap-6 sm:gap-8">
+            <div className="rounded-2xl p-6 sm:p-9 shadow-sm" style={{ backgroundColor: BRAND_PALE, border: `2px solid ${BRAND_BLUE}` }}>
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mb-5 sm:mb-6" style={{ backgroundColor: BRAND_BLUE }}>
                 <Target size={26} color="white" />
               </div>
               <h3 className="text-2xl font-black text-gray-900 mb-4">Nuestra Misión</h3>
@@ -154,8 +154,8 @@ export default function Nosotros() {
                 alta calidad, contribuyendo al desarrollo del sector productivo y al bienestar de la sociedad boliviana.
               </p>
             </div>
-            <div className="rounded-2xl p-9 shadow-sm" style={{ backgroundColor: '#f8fafc', border: `2px solid ${BRAND_LIGHT}` }}>
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ backgroundColor: BRAND_LIGHT }}>
+            <div className="rounded-2xl p-6 sm:p-9 shadow-sm" style={{ backgroundColor: '#f8fafc', border: `2px solid ${BRAND_LIGHT}` }}>
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mb-5 sm:mb-6" style={{ backgroundColor: BRAND_LIGHT }}>
                 <Eye size={26} color="white" />
               </div>
               <h3 className="text-2xl font-black text-gray-900 mb-4">Nuestra Visión</h3>
@@ -170,16 +170,16 @@ export default function Nosotros() {
       </section>
 
       {/* VALORES */}
-      <section className="py-24" style={{ backgroundColor: '#f8fafc' }}>
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-14">
+      <section className="py-14 sm:py-24" style={{ backgroundColor: '#f8fafc' }}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 sm:mb-14">
             <span className="text-xs font-bold uppercase tracking-widest mb-3 block" style={{ color: BRAND_BLUE }}>Lo que nos define</span>
             <h2 className="text-3xl sm:text-4xl font-black text-gray-900">Nuestros valores</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {VALUES.map((v) => (
-              <div key={v.title} className="bg-white rounded-2xl p-7 border-2 border-gray-100 hover:border-[#02478f] hover:shadow-lg hover:-translate-y-1 transition-all group">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-all group-hover:scale-110"
+              <div key={v.title} className="bg-white rounded-2xl p-5 sm:p-7 border-2 border-gray-100 hover:border-[#02478f] hover:shadow-lg hover:-translate-y-1 transition-all group">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-4 sm:mb-5 transition-all group-hover:scale-110"
                   style={{ backgroundColor: BRAND_PALE, color: BRAND_BLUE }}
                 >
                   {v.icon}
@@ -193,16 +193,16 @@ export default function Nosotros() {
       </section>
 
       {/* SERVICIOS */}
-      <section className="bg-white py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-14">
+      <section className="bg-white py-14 sm:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 sm:mb-14">
             <span className="text-xs font-bold uppercase tracking-widest mb-3 block" style={{ color: BRAND_BLUE }}>Lo que ofrecemos</span>
             <h2 className="text-3xl sm:text-4xl font-black text-gray-900">Nuestros servicios</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SERVICES.map((s) => (
-              <div key={s.title} className="bg-white rounded-2xl border-2 border-gray-100 p-7 text-center hover:border-[#02478f] hover:shadow-lg hover:-translate-y-1 transition-all group">
-                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5 transition-all group-hover:scale-110"
+              <div key={s.title} className="bg-white rounded-2xl border-2 border-gray-100 p-5 sm:p-7 text-center hover:border-[#02478f] hover:shadow-lg hover:-translate-y-1 transition-all group">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-5 transition-all group-hover:scale-110"
                   style={{ backgroundColor: BRAND_PALE, color: BRAND_BLUE }}
                 >
                   {s.icon}
@@ -216,10 +216,10 @@ export default function Nosotros() {
       </section>
 
       {/* MARCAS */}
-      <section className="py-20" style={{ backgroundColor: BRAND_BLUE }}>
-        <div className="max-w-5xl mx-auto px-6 text-center">
+      <section className="py-14 sm:py-20" style={{ backgroundColor: BRAND_BLUE }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-white/50 mb-3 block">Nuestras marcas</span>
-          <h2 className="text-3xl font-black text-white mb-10">Representamos a los mejores</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-white mb-8 sm:mb-10">Representamos a los mejores</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {BRANDS.map((b) => (
               <div key={b} className="rounded-xl px-4 py-6 text-white font-bold text-sm border border-white/20 hover:bg-white/20 transition-colors"
@@ -233,9 +233,9 @@ export default function Nosotros() {
       </section>
 
       {/* CTA */}
-      <section className="py-24" style={{ backgroundColor: '#f8fafc' }}>
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-4">
+      <section className="py-14 sm:py-24" style={{ backgroundColor: '#f8fafc' }}>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <h2 className="text-2xl sm:text-4xl font-black text-gray-900 mb-4">
             ¿Listo para trabajar con nosotros?
           </h2>
           <p className="text-gray-500 mb-10 leading-relaxed text-lg">
